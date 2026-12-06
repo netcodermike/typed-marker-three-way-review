@@ -1,0 +1,48 @@
+{
+  "base": {
+    "intro": {
+      "line": 2,
+      "label": "Introduction"
+    },
+    "pickup": {
+      "line": 8,
+      "label": "Optional pickup"
+    },
+    "bridge": {
+      "line": 14,
+      "label": "Bridge"
+    },
+    "ending": {
+      "line": 25,
+      "label": "Ending"
+    },
+    "caption": {
+      "line": 30,
+      "label": "Caption"
+    }
+  },
+  "left": {
+    "broken": {
+      "line": 0,
+      "label": "Impossible line"
+    }
+  },
+  "right": {
+    "intro": {
+      "line": 2,
+      "label": "Introduction"
+    },
+    "pickup": {
+      "line": 9,
+      "label": "New pickup"
+    },
+    "caption": {
+      "line": 30,
+      "label": "Caption"
+    },
+    "credit": {
+      "line": 32,
+      "label": "Credit"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "command": [
+    "node",
+    "app.ts"
+  ],
+  "sample": "sample.json",
+  "invalid": "invalid.json",
+  "expected": {
+    "merged": {
+      "caption": {
+        "line": 30,
+        "label": "Caption"
+      },
+      "credit": {
+        "line": 32,
+        "label": "Credit"
+      },
+      "intro": {
+        "line": 3,
+        "label": "Introduction"
+      }
+    },
+    "statuses": [
+      [
+        "bridge",
+        "right-only"
+      ],
+      [
+        "caption",
+        "unchanged"
+      ],
+      [
+        "credit",
+        "agreement"
+      ],
+      [
+        "ending",
+        "agreement"
+      ],
+      [
+        "intro",
+        "left-only"
+      ],
+      [
+        "pickup",
+        "conflict"
+      ]
+    ]
+  },
+  "setup": "node",
+  "arguments": []
+}
