@@ -67,11 +67,14 @@ function review(input: Revision) {
 }
 
 try {
-  if (process.argv.length !== 3) throw new Error('Usage: node app.ts input.json');
+  const conflictsOnly = process.argv.length === 4 && process.argv[3] === '--conflicts-only';
+  if (process.argv.length !== 3 && !conflictsOnly) throw new Error('Usage: node app.ts input.json [--conflicts-only]');
   const data = record(JSON.parse(readFileSync(process.argv[2], 'utf8')));
-  console.log(JSON.stringify(review({
+  const report = review({
     base: readMarkers(data.base), left: readMarkers(data.left), right: readMarkers(data.right),
-  })));
+  });
+  if (conflictsOnly) report.changes = report.changes.filter(change => change.status === 'conflict');
+  console.log(JSON.stringify(report));
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
   process.exitCode = 2;

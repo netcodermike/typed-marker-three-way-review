@@ -26,3 +26,7 @@ if __name__ == "__main__":
     invalid = run(schema["invalid"])
     assert invalid.returncode == 2 and invalid.stderr, invalid.stdout
     print("Sample and invalid input checks passed.")
+
+if __name__ == "__main__":
+    filtered = json.loads(subprocess.check_output(["node", "app.ts", schema["sample"], "--conflicts-only"], cwd=root))
+    assert filtered["changes"] == [conflict] and filtered["merged"] == data["merged"]
